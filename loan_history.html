@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Your Loan History</h2>
+    {% if loans %}
+        <table class="table table-bordered">
+            <thead>
+                <tr><th>Name</th><th>Amount</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+                {% for loan in loans %}
+                <tr>
+                    <td>{{ loan.name }}</td>
+                    <td>{{ loan.amount }}</td>
+                    <td>{{ loan.purpose }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="/download_csv" class="btn btn-success">Download CSV</a>
+    {% else %}
+        <p>No loans found.</p>
+    {% endif %}
+{% endblock %}

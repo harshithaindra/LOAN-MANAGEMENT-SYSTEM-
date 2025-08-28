@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Apply for a Loan</h2>
+
+    {% if alert %}
+        <div style="color: red; font-weight: bold;">
+            {{ alert }}
+        </div>
+        <br>
+    {% endif %}
+
+    <form method="POST" action="/apply_loan">
+        <label for="name">Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label for="amount">Loan Amount (₹):</label><br>
+        <input type="number" name="amount" required><br><br>
+
+        <label for="purpose">Purpose:</label><br>
+        <input type="text" name="purpose" required><br><br>
+
+        <input type="submit" value="Submit Loan Application">
+    </form>
+{% endblock %}

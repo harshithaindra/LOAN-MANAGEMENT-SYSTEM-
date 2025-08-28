@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Welcome, {{ username }}!</h2>
+    <hr>
+    <h4>Loan Summary:</h4>
+    <ul>
+        <li><strong>Total Loan Taken:</strong> ₹{{ total_loan }}</li>
+        <li><strong>Total Repaid:</strong> ₹{{ total_repaid }}</li>
+        <li><strong>Outstanding Balance:</strong> ₹{{ outstanding }}</li>
+    </ul>
+
+    <a href="/logout" class="btn btn-danger mt-3">Logout</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Loan Repayment</h2>
+    <form method="POST" action="/repayment">
+        <div class="mb-3">
+            <label for="amount">Amount Paid:</label>
+            <input type="number" step="0.01" name="amount" required class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Repayment</button>
+    </form>
+
+    {% if message %}
+        <div class="alert alert-success mt-3">{{ message }}</div>
+    {% endif %}
+{% endblock %}

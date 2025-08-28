@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Repayment History</h2>
+{% if repayments %}
+    <ul>
+        {% for repayment in repayments %}
+            <li>₹{{ repayment.amount }} on {{ repayment.date }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No repayments made yet.</p>
+{% endif %}
+{% endblock %}
